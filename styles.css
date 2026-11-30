@@ -216,16 +216,17 @@ body::after {
     height: 16px;
 }
 
-/* En oscuro se muestra el sol (accion: ir a claro); en claro, la luna */
-.ico-luna {
+/* En oscuro se muestra el sol (accion: ir a claro); en claro, la luna.
+   El selector incluye .control svg para ganarle a .control svg { display:block } */
+.control svg.ico-luna {
     display: none;
 }
 
-[data-tema="claro"] .ico-sol {
+[data-tema="claro"] .control svg.ico-sol {
     display: none;
 }
 
-[data-tema="claro"] .ico-luna {
+[data-tema="claro"] .control svg.ico-luna {
     display: block;
 }
 
@@ -324,6 +325,12 @@ abbr[title] {
 
 [data-tema="claro"] .sello-blanco {
     border-color: rgba(0, 0, 0, 0.25);
+}
+
+/* Los SVG son hueso (#efe6d3): sobre papel se vuelven tinta, sin tocar los archivos.
+   El de ChatGPT queda afuera porque ya trae su propia burbuja con logo oscuro. */
+[data-tema="claro"] .sello:not(.sello-blanco) img {
+    filter: brightness(0) opacity(0.82);
 }
 
 /* Sin redondear en la burbuja blanca, así no recorta el logo */
