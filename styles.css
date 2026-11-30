@@ -7,9 +7,36 @@
     --oro: #c9a227;            /* acento dorado */
     --linea: rgba(201, 162, 39, 0.22);  /* filetes finos */
 
+    /* Valores hardcoded que también cambian con el tema */
+    --textura: rgba(201, 162, 39, 0.025);
+    --brillo-1: rgba(201, 162, 39, 0.10);
+    --brillo-2: rgba(201, 162, 39, 0.06);
+    --brillo-titulo: rgba(201, 162, 39, 0.30);
+    --sello-fondo: rgba(255, 255, 255, 0.02);
+    --marco-linea: rgba(201, 162, 39, 0.02);
+    --marco-fondo: rgba(255, 255, 255, 0.015);
+
     --serif: "Playfair Display", Georgia, serif;
     --cuerpo: "EB Garamond", Georgia, serif;
     --sans: "Jost", "Segoe UI", sans-serif;
+}
+
+/* Tema claro: el mismo diario, ahora impreso sobre papel */
+[data-tema="claro"] {
+    --negro: #f4ecd9;          /* papel */
+    --carbon: #eee1c7;         /* secciones */
+    --tinta: #201c14;          /* tinta */
+    --suave: #5f5747;          /* texto secundario */
+    --oro: #7d5a0c;            /* dorado más oscuro para que contraste sobre papel */
+    --linea: rgba(110, 78, 12, 0.30);
+
+    --textura: rgba(110, 78, 12, 0.035);
+    --brillo-1: rgba(125, 90, 12, 0.09);
+    --brillo-2: rgba(125, 90, 12, 0.05);
+    --brillo-titulo: rgba(125, 90, 12, 0.10);
+    --sello-fondo: rgba(0, 0, 0, 0.025);
+    --marco-linea: rgba(110, 78, 12, 0.035);
+    --marco-fondo: rgba(255, 255, 255, 0.35);
 }
 
 * {
@@ -29,6 +56,7 @@ body {
     font-size: 18px;
     line-height: 1.6;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Textura de papel: moteado dorado muy leve por encima de todo */
@@ -37,7 +65,7 @@ body::after {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgba(201, 162, 39, 0.025) 1px, transparent 1px);
+    background-image: radial-gradient(var(--textura) 1px, transparent 1px);
     background-size: 4px 4px;
     z-index: 1;
 }
@@ -102,8 +130,8 @@ body::after {
     position: absolute;
     inset: -20%;
     background:
-        radial-gradient(560px 380px at 25% 28%, rgba(201, 162, 39, 0.10), transparent 65%),
-        radial-gradient(640px 420px at 78% 62%, rgba(201, 162, 39, 0.06), transparent 68%);
+        radial-gradient(560px 380px at 25% 28%, var(--brillo-1), transparent 65%),
+        radial-gradient(640px 420px at 78% 62%, var(--brillo-2), transparent 68%);
     will-change: transform;
     z-index: 0;
     pointer-events: none;
@@ -144,6 +172,63 @@ body::after {
     color: var(--oro);
 }
 
+/* Controles del membrete: tema claro/oscuro e idioma */
+.membrete-derecha {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border: 1px solid var(--linea);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--suave);
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.control:hover,
+.control:focus-visible {
+    color: var(--oro);
+    border-color: var(--oro);
+    outline: none;
+}
+
+.control svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+/* En oscuro se muestra el sol (accion: ir a claro); en claro, la luna */
+.ico-luna {
+    display: none;
+}
+
+[data-tema="claro"] .ico-sol {
+    display: none;
+}
+
+[data-tema="claro"] .ico-luna {
+    display: block;
+}
+
 /* Nameplate */
 .nameplate {
     text-align: center;
@@ -158,7 +243,7 @@ body::after {
     line-height: 1;
     letter-spacing: 0.02em;
     color: var(--oro);
-    text-shadow: 0 0 70px rgba(201, 162, 39, 0.30);
+    text-shadow: 0 0 70px var(--brillo-titulo);
     margin: 26px 0;
     white-space: nowrap;
 }
@@ -218,7 +303,7 @@ body::after {
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--suave);
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--sello-fondo);
     cursor: default;
     transition: color 0.2s, border-color 0.2s, transform 0.2s;
 }
@@ -235,6 +320,10 @@ abbr[title] {
 
 .sello-blanco:hover {
     border-color: var(--oro);
+}
+
+[data-tema="claro"] .sello-blanco {
+    border-color: rgba(0, 0, 0, 0.25);
 }
 
 /* Sin redondear en la burbuja blanca, así no recorta el logo */
@@ -352,8 +441,8 @@ abbr[title] {
 .marco {
     border: 1px solid var(--linea);
     background:
-        repeating-linear-gradient(0deg, rgba(201, 162, 39, 0.02) 0 1px, transparent 1px 3px),
-        rgba(255, 255, 255, 0.015);
+        repeating-linear-gradient(0deg, var(--marco-linea) 0 1px, transparent 1px 3px),
+        var(--marco-fondo);
     aspect-ratio: 4 / 3;
     display: grid;
     place-items: center;
@@ -534,6 +623,14 @@ abbr[title] {
     color: var(--carbon);
 }
 
+/* CV en el cierre: separado del bloque de enlaces de contacto */
+.btn-cv {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
 /* La evidencia en cada nota */
 .nota-destaca {
     margin: 0 0 18px;
@@ -638,6 +735,15 @@ abbr[title] {
     color: var(--tinta);
 }
 
+/* El lightbox sigue oscuro en ambos temas: la X necesita color claro */
+[data-tema="claro"] .lightbox-cerrar {
+    color: #c9a227;
+}
+
+[data-tema="claro"] .lightbox-cerrar:hover {
+    color: #fff6e6;
+}
+
 /* Aparición de los bloques al hacer scroll */
 .reveal {
     opacity: 0;
@@ -680,7 +786,17 @@ abbr[title] {
         font-size: 10px;
         letter-spacing: 0.12em;
         flex-wrap: wrap;
+        gap: 10px;
         row-gap: 6px;
+    }
+
+    .membrete-derecha {
+        gap: 8px;
+    }
+
+    .control {
+        width: 28px;
+        height: 28px;
     }
 
     .nota {
@@ -719,6 +835,11 @@ abbr[title] {
     .sumario {
         gap: 12px;
         letter-spacing: 0.1em;
+    }
+
+    /* A 320px no hay lugar para el número de edición junto a los controles */
+    .membrete-edicion {
+        display: none;
     }
 }
 

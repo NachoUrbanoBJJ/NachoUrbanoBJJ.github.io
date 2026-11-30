@@ -18,6 +18,24 @@
     <meta name="twitter:image" content="https://NachoUrbanoBJJ.github.io/images/og-portfolio.png">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
+    <!-- Tema e idioma se aplican ANTES de que cargue el CSS, para que no parpadee -->
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem("portfolio-tema");
+                if (tema === "claro" || tema === "oscuro") {
+                    document.documentElement.dataset.tema = tema;
+                }
+                var idioma = localStorage.getItem("portfolio-idioma");
+                if (idioma !== "es" && idioma !== "en") {
+                    idioma = (navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+                }
+                document.documentElement.dataset.idioma = idioma;
+                document.documentElement.lang = idioma;
+            } catch (e) { /* navegador sin localStorage: se queda en oscuro / español */ }
+        })();
+    </script>
+
     <!-- Tipografías del diario: serif para títulos, sans fina para los datos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,16 +50,30 @@
         <!-- Fondo: glow dorado que baja más lento que el scroll -->
         <div class="hero-bg" aria-hidden="true"></div>
 
-        <!-- Membrete de arriba: lugar, índice y número de edición -->
+        <!-- Membrete de arriba: lugar, índice, número de edición y controles -->
         <div class="membrete">
             <p class="membrete-lugar">Rosario · 2026</p>
             <nav class="sumario">
-                <a href="#sobre-mi">Sobre mí</a>
-                <a href="#competencias">Competencias</a>
-                <a href="#proyectos">Proyectos</a>
-                <a href="#contacto">Contacto</a>
+                <a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a>
+                <a href="#competencias" data-i18n="nav.competencias">Competencias</a>
+                <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+                <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
             </nav>
-            <p class="membrete-edicion">Edición N°1</p>
+            <div class="membrete-derecha">
+                <p class="membrete-edicion" data-i18n="edicion">Edición N°1</p>
+                <div class="controles">
+                    <button class="control" id="btn-tema" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+                        <svg class="ico-sol" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4.2"></circle>
+                            <path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"></path>
+                        </svg>
+                        <svg class="ico-luna" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"></path>
+                        </svg>
+                    </button>
+                    <button class="control control-idioma" id="btn-idioma" type="button" aria-label="Switch to English" title="Cambiar idioma">EN</button>
+                </div>
+            </div>
         </div>
 
         <!-- El nombre, bien grande -->
@@ -50,12 +82,12 @@
             <h1>Ignacio Urbano</h1>
             <div class="linea-oro" aria-hidden="true"></div>
             <p class="subtitulo">Full Stack Developer · Web Development</p>
-            <p class="bajada-hero">Estudiante de desarrollo de software · Técnico en desarrollo web</p>
+            <p class="bajada-hero" data-i18n="hero.bajada">Estudiante de desarrollo de software · Técnico en desarrollo web</p>
         </div>
 
         <!-- Cintillo de abajo: la caja de herramientas -->
         <div class="cintillo">
-            <p class="cintillo-titulo">Tecnologías adquiridas</p>
+            <p class="cintillo-titulo" data-i18n="hero.cintillo">Tecnologías adquiridas</p>
             <ul class="sellos">
                 <li><span class="sello" title="HTML"><img src="images/HTML.svg" alt="HTML"></span></li>
                 <li><span class="sello" title="CSS"><img src="images/CSS.svg" alt="CSS"></span></li>
@@ -74,48 +106,48 @@
     <!-- Sobre mí: la columna de letras -->
     <section class="seccion sobre-mi" id="sobre-mi">
         <div class="rotulo reveal">
-            <p class="kicker">La pluma</p>
-            <h2>Sobre mí</h2>
+            <p class="kicker" data-i18n="about.kicker">La pluma</p>
+            <h2 data-i18n="about.titulo">Sobre mí</h2>
         </div>
 
         <div class="columna reveal">
             <p class="capitular">D</p>
-            <p>esarrollador Full Stack, técnico en Desarrollo Web certificado y estudiante de Desarrollo de Software, enfocado en la creación de sistemas y aplicaciones web funcionales orientadas a resolver problemas reales.</p>
-            <p>Cuento con experiencia en frontend con HTML, CSS y JavaScript; backend con Python y FastAPI, trabajando también con SQL y SQLite. Manejo Git y GitHub para el control de versiones y los flujos de trabajo,  conocimientos en deploy de aplicaciones y sistemas web.</p>
-            <p>A través de mis proyectos trabajé con interfaces web, APIs, bases de datos y lógica de negocio, aplicando lógicas de ingeniería como ciclos de vida del software, metodologías ágiles e ingeniería de requisitos. Construyo aplicaciones desde cero y resuelvo los problemas de los clientes.</p>
-            <p>Me caracterizo por la atención al detalle, el enfoque en la resolución de problemas y el aprendizaje práctico y constante: me gusta entender cómo funcionan las herramientas que utilizo y convertir lo aprendido en proyectos reales.</p>
-            <p>Actualmente busco seguir creciendo profesionalmente, tanto formando parte de equipos de desarrollo como realizando proyectos para clientes.</p>
+            <p data-i18n="about.p1">esarrollador Full Stack, técnico en Desarrollo Web certificado y estudiante de Desarrollo de Software, enfocado en la creación de sistemas y aplicaciones web funcionales orientadas a resolver problemas reales.</p>
+            <p data-i18n="about.p2">Cuento con experiencia en frontend con HTML, CSS y JavaScript; backend con Python y FastAPI, trabajando también con SQL y SQLite. Manejo Git y GitHub para el control de versiones y los flujos de trabajo,  conocimientos en deploy de aplicaciones y sistemas web.</p>
+            <p data-i18n="about.p3">A través de mis proyectos trabajé con interfaces web, APIs, bases de datos y lógica de negocio, aplicando lógicas de ingeniería como ciclos de vida del software, metodologías ágiles e ingeniería de requisitos. Construyo aplicaciones desde cero y resuelvo los problemas de los clientes.</p>
+            <p data-i18n="about.p4">Me caracterizo por la atención al detalle, el enfoque en la resolución de problemas y el aprendizaje práctico y constante: me gusta entender cómo funcionan las herramientas que utilizo y convertir lo aprendido en proyectos reales.</p>
+            <p data-i18n="about.p5">Actualmente busco seguir creciendo profesionalmente, tanto formando parte de equipos de desarrollo como realizando proyectos para clientes.</p>
         </div>
     </section>
 
     <!-- Competencias: técnicas y blandas -->
     <section class="seccion competencias" id="competencias">
         <div class="rotulo reveal">
-            <p class="kicker">Competencias</p>
-            <h2>Formación y habilidades</h2>
+            <p class="kicker" data-i18n="skills.kicker">Competencias</p>
+            <h2 data-i18n="skills.titulo">Formación y habilidades</h2>
         </div>
 
         <div class="competencias-grid reveal">
             <div class="competencia">
-                <p class="kicker">Técnicas</p>
-                <h3>Técnico Superior en Desarrollo de Software</h3>
-                <p class="subtitulo-cert">En curso · Iniciado en marzo de 2026</p>
-                <h3>Diplomatura en Desarrollo Web — Coderhouse</h3>
-                <a class="btn-diploma" href="images/Certificado Desarrollo web.png" data-lightbox>Ver diploma</a>
-                <h3>Idiomas</h3>
-                <p>Inglés — B2 · En formación hacia C1</p>
-                <p>Microsoft Excel / Google Sheets — Intermedio</p>
+                <p class="kicker" data-i18n="skills.tecnicas">Técnicas</p>
+                <h3 data-i18n="skills.tecnico">Técnico Superior en Desarrollo de Software</h3>
+                <p class="subtitulo-cert" data-i18n="skills.curso">En curso · Iniciado en marzo de 2026</p>
+                <h3 data-i18n="skills.diploma">Diplomatura en Desarrollo Web — Coderhouse</h3>
+                <a class="btn-diploma" href="images/Certificado Desarrollo web.png" data-lightbox data-i18n="skills.verDiploma">Ver diploma</a>
+                <h3 data-i18n="skills.idiomas">Idiomas</h3>
+                <p data-i18n="skills.ingles">Inglés — B2 · En formación hacia C1</p>
+                <p data-i18n="skills.excel">Microsoft Excel / Google Sheets — Intermedio</p>
             </div>
 
             <div class="competencia">
-                <p class="kicker">Blandas</p>
+                <p class="kicker" data-i18n="skills.blandas">Blandas</p>
                 <ul class="blandas">
-                    <li>Comunicación</li>
-                    <li>Resolución de problemas</li>
-                    <li>Pensamiento lógico</li>
-                    <li>Aprendizaje autodidacta</li>
-                    <li>Trabajo en equipo</li>
-                    <li>Adaptabilidad</li>
+                    <li data-i18n="blanda.1">Comunicación</li>
+                    <li data-i18n="blanda.2">Resolución de problemas</li>
+                    <li data-i18n="blanda.3">Pensamiento lógico</li>
+                    <li data-i18n="blanda.4">Aprendizaje autodidacta</li>
+                    <li data-i18n="blanda.5">Trabajo en equipo</li>
+                    <li data-i18n="blanda.6">Adaptabilidad</li>
                 </ul>
             </div>
         </div>
@@ -124,23 +156,23 @@
     <!-- Proyectos: notas de tapa, alternadas izquierda/derecha -->
     <section class="seccion proyectos" id="proyectos">
         <div class="rotulo reveal">
-            <p class="kicker">Archivo de proyectos</p>
-            <h2>Notas de tapa</h2>
+            <p class="kicker" data-i18n="projects.kicker">Archivo de proyectos</p>
+            <h2 data-i18n="projects.titulo">Notas de tapa</h2>
         </div>
 
         <!-- Nota 1 · imagen a la derecha -->
         <article class="nota reveal">
             <figure class="nota-multimedia">
                 <div class="marco">
-                    <img src="images/mundo-gamer.png" alt="Captura del e-commerce Mundo Gamer">
+                    <img src="images/mundo-gamer.png" data-i18n-alt="p1.alt" alt="Captura del e-commerce Mundo Gamer">
                 </div>
-                <figcaption>Mundo Gamer — del HTML a mano a la versión actual</figcaption>
+                <figcaption data-i18n="p1.caption">Mundo Gamer — del HTML a mano a la versión actual</figcaption>
             </figure>
 
             <div class="nota-texto">
-                <p class="kicker">Primer proyecto · 2025</p>
+                <p class="kicker" data-i18n="p1.kicker">Primer proyecto · 2025</p>
                 <h3>Mundo Gamer — E-commerce</h3>
-                <p>Mi primer proyecto, nacido en 2025 durante el curso de Coderhouse. Empecé con HTML a mano y Bootstrap; hoy está reconstruido con Astro, Sass y JavaScript: carrito real con localStorage, checkout simulado, accesibilidad y SEO cuidados.</p>
+                <p data-i18n="p1.desc">Mi primer proyecto, nacido en 2025 durante el curso de Coderhouse. Empecé con HTML a mano y Bootstrap; hoy está reconstruido con Astro, Sass y JavaScript: carrito real con localStorage, checkout simulado, accesibilidad y SEO cuidados.</p>
                 <ul class="stack">
                     <li>Astro</li>
                     <li>Sass</li>
@@ -148,10 +180,10 @@
                     <li>JavaScript</li>
                     <li>Vercel</li>
                 </ul>
-                <p class="nota-destaca">Evidencia: un mismo proyecto llevado del HTML a mano a una arquitectura con componentes, mejorando código, accesibilidad y SEO.</p>
+                <p class="nota-destaca" data-i18n="p1.evidencia">Evidencia: un mismo proyecto llevado del HTML a mano a una arquitectura con componentes, mejorando código, accesibilidad y SEO.</p>
                 <div class="nota-enlaces">
-                    <a href="https://mundo-gamer-1.vercel.app">Ver demo en vivo</a>
-                    <a href="https://github.com/NachoUrbanoBJJ/mundo-gamer">Ver código</a>
+                    <a href="https://mundo-gamer-1.vercel.app" data-i18n="enlace.demo">Ver demo en vivo</a>
+                    <a href="https://github.com/NachoUrbanoBJJ/mundo-gamer" data-i18n="enlace.codigo">Ver código</a>
                 </div>
             </div>
         </article>
@@ -160,27 +192,27 @@
         <article class="nota volteada reveal">
             <figure class="nota-multimedia">
                 <div class="marco">
-                    <img src="images/ticket-inflacion.png" alt="Captura de la calculadora ¿Le ganaste a la inflación?">
+                    <img src="images/ticket-inflacion.png" data-i18n-alt="p2.alt" alt="Captura de la calculadora ¿Le ganaste a la inflación?">
                 </div>
-                <figcaption>El ticket en vivo — datos oficiales del INDEC</figcaption>
+                <figcaption data-i18n="p2.caption">El ticket en vivo — datos oficiales del INDEC</figcaption>
             </figure>
 
             <div class="nota-texto">
-                <p class="kicker">Calculadora · 2026</p>
-                <h3>¿Le ganaste a la inflación?</h3>
-                <p>Calculadora 100% frontend, sin frameworks ni build. Trae al día los datos oficiales del INDEC, aplica una regla de negocio auditable —aumento nominal contra inflación acumulada, con la fórmula documentada— y lo presenta como un ticket térmico: historial en localStorage, export a CSV en formato es-AR y descarga del ticket como imagen.</p>
+                <p class="kicker" data-i18n="p2.kicker">Calculadora · 2026</p>
+                <h3 data-i18n="p2.titulo">¿Le ganaste a la inflación?</h3>
+                <p data-i18n="p2.desc">Calculadora 100% frontend, sin frameworks ni build. Trae al día los datos oficiales del INDEC, aplica una regla de negocio auditable —aumento nominal contra inflación acumulada, con la fórmula documentada— y lo presenta como un ticket térmico: historial en localStorage, export a CSV en formato es-AR y descarga del ticket como imagen.</p>
                 <ul class="stack">
                     <li>HTML</li>
                     <li>CSS</li>
                     <li>JavaScript</li>
-                    <li>Datos INDEC</li>
+                    <li data-i18n="p2.stack">Datos INDEC</li>
                     <li>Playwright</li>
                     <li>Vercel</li>
                 </ul>
-                <p class="nota-destaca">Evidencia: datos oficiales en vivo, lógica de negocio documentada y pruebas automatizadas —102 asserts (unit + E2E) corriendo en CI ante cada cambio.</p>
+                <p class="nota-destaca" data-i18n="p2.evidencia">Evidencia: datos oficiales en vivo, lógica de negocio documentada y pruebas automatizadas —102 asserts (unit + E2E) corriendo en CI ante cada cambio.</p>
                 <div class="nota-enlaces">
-                    <a href="https://ticket-inflacion.vercel.app">Ver demo en vivo</a>
-                    <a href="https://github.com/NachoUrbanoBJJ/Inflacion-vs-Sueldo">Ver código</a>
+                    <a href="https://ticket-inflacion.vercel.app" data-i18n="enlace.demo">Ver demo en vivo</a>
+                    <a href="https://github.com/NachoUrbanoBJJ/Inflacion-vs-Sueldo" data-i18n="enlace.codigo">Ver código</a>
                 </div>
             </div>
         </article>
@@ -189,15 +221,15 @@
         <article class="nota reveal">
             <figure class="nota-multimedia">
                 <div class="marco">
-                    <img src="images/finanzas.png" alt="Captura del dashboard de Finanzas Personales">
+                    <img src="images/finanzas.png" data-i18n-alt="p3.alt" alt="Captura del dashboard de Finanzas Personales">
                 </div>
-                <figcaption>El dashboard en vivo — creado, deployado y probado de principio a fin</figcaption>
+                <figcaption data-i18n="p3.caption">El dashboard en vivo — creado, deployado y probado de principio a fin</figcaption>
             </figure>
 
             <div class="nota-texto">
                 <p class="kicker">Full stack · 2026</p>
                 <h3>Finanzas Personales</h3>
-                <p>Mi primera aplicación completa: backend con FastAPI y SQLite, validaciones con Pydantic, autenticación propia (passwords con PBKDF2 y sesiones por cookie) y un frontend vanilla con Chart.js. Ingresos y gastos, presupuestos por categoría con reglas de negocio reales (pasarte del límite enciende la alerta roja), gráficos, export a CSV y navegación por día, semana o mes. Hospedada en PythonAnywhere, con HTTPS y disco persistente.</p>
+                <p data-i18n="p3.desc">Mi primera aplicación completa: backend con FastAPI y SQLite, validaciones con Pydantic, autenticación propia (passwords con PBKDF2 y sesiones por cookie) y un frontend vanilla con Chart.js. Ingresos y gastos, presupuestos por categoría con reglas de negocio reales (pasarte del límite enciende la alerta roja), gráficos, export a CSV y navegación por día, semana o mes. Hospedada en PythonAnywhere, con HTTPS y disco persistente.</p>
                 <ul class="stack">
                     <li>FastAPI</li>
                     <li>Python</li>
@@ -206,10 +238,10 @@
                     <li>Chart.js</li>
                     <li>Auth</li>
                 </ul>
-                <p class="nota-destaca">Evidencia: 33 tests sobre la API (auth, presupuestos, CSV y aislamiento entre usuarios) respaldan cada pantalla; frontend, backend y base de datos servidos por un solo proceso.</p>
+                <p class="nota-destaca" data-i18n="p3.evidencia">Evidencia: 33 tests sobre la API (auth, presupuestos, CSV y aislamiento entre usuarios) respaldan cada pantalla; frontend, backend y base de datos servidos por un solo proceso.</p>
                 <div class="nota-enlaces">
-                    <a href="https://github.com/NachoUrbanoBJJ/Finanzas-App">Ver código</a>
-                    <a href="https://nachocabj11.pythonanywhere.com">Ver demo en vivo</a>
+                    <a href="https://github.com/NachoUrbanoBJJ/Finanzas-App" data-i18n="enlace.codigo">Ver código</a>
+                    <a href="https://nachocabj11.pythonanywhere.com" data-i18n="enlace.demo">Ver demo en vivo</a>
                 </div>
             </div>
         </article>
@@ -218,15 +250,15 @@
         <article class="nota volteada reveal">
             <figure class="nota-multimedia">
                 <div class="marco">
-                    <img src="images/calculadora-amigurumis.png" alt="Captura de la Calculadora de Amigurumis desarrollada para Daisy Acctejidos">
+                    <img src="images/calculadora-amigurumis.png" data-i18n-alt="p4.alt" alt="Captura de la Calculadora de Amigurumis desarrollada para Daisy Acctejidos">
                 </div>
-                <figcaption>La calculadora en vivo — costos y stock para el taller de Daisy Acctejidos</figcaption>
+                <figcaption data-i18n="p4.caption">La calculadora en vivo — costos y stock para el taller de Daisy Acctejidos</figcaption>
             </figure>
 
             <div class="nota-texto">
-                <p class="kicker">Cliente real · 2026</p>
-                <h3>Calculadora de Amigurumis</h3>
-                <p>Desarrollé esta aplicación para <strong>Daisy Acctejidos</strong>, una emprendedora de amigurumis. Calcula el costo real de cada pieza —lana, relleno, componentes y mano de obra—, descuenta stock de los materiales vinculados al inventario y guarda proyectos y patrones. También incluye planificador, backups, exportaciones y funcionamiento offline como PWA.</p>
+                <p class="kicker" data-i18n="p4.kicker">Cliente real · 2026</p>
+                <h3 data-i18n="p4.titulo">Calculadora de Amigurumis</h3>
+                <p><span data-i18n="p4.desc1">Desarrollé esta aplicación para </span><strong>Daisy Acctejidos</strong><span data-i18n="p4.desc2">, una emprendedora de amigurumis. Calcula el costo real de cada pieza —lana, relleno, componentes y mano de obra—, descuenta stock de los materiales vinculados al inventario y guarda proyectos y patrones. También incluye planificador, backups, exportaciones y funcionamiento offline como PWA.</span></p>
                 <ul class="stack">
                     <li>JavaScript</li>
                     <li>Vite</li>
@@ -235,10 +267,10 @@
                     <li>Node.js</li>
                     <li>Vercel</li>
                 </ul>
-                <p class="nota-destaca">Evidencia: software real para un emprendimiento, con inventario vinculado por ID, snapshots de proyectos y 57/57 tests automatizados en verde.</p>
+                <p class="nota-destaca" data-i18n="p4.evidencia">Evidencia: software real para un emprendimiento, con inventario vinculado por ID, snapshots de proyectos y 57/57 tests automatizados en verde.</p>
                 <div class="nota-enlaces">
-                    <a href="https://calc-amigurumis.vercel.app">Ver app en vivo</a>
-                    <a href="https://github.com/NachoUrbanoBJJ/Calc-amigurumis">Ver código</a>
+                    <a href="https://calc-amigurumis.vercel.app" data-i18n="enlace.app">Ver app en vivo</a>
+                    <a href="https://github.com/NachoUrbanoBJJ/Calc-amigurumis" data-i18n="enlace.codigo">Ver código</a>
                 </div>
             </div>
         </article>
@@ -247,21 +279,22 @@
     <!-- Cierre: colofón con el contacto -->
     <footer class="seccion contacto" id="contacto">
         <div class="linea-oro ancha" aria-hidden="true"></div>
-        <p class="kicker reveal">Correo de lectores</p>
-        <h2 class="reveal">Contacto</h2>
-        <p class="colofon reveal">¿Tenés un proyecto en mente o querés trabajar juntos? Escribime.</p>
+        <p class="kicker reveal" data-i18n="contacto.kicker">Correo de lectores</p>
+        <h2 class="reveal" data-i18n="contacto.titulo">Contacto</h2>
+        <p class="colofon reveal" data-i18n="contacto.colofon">¿Tenés un proyecto en mente o querés trabajar juntos? Escribime.</p>
+        <a class="btn-diploma btn-cv reveal" id="enlace-cv" href="cv/Ignacio_Urbano_CV_ES.pdf" download="Ignacio_Urbano_CV_ES.pdf" data-i18n="contacto.cv">Descargar CV (ES)</a>
         <div class="contacto-links reveal">
             <a href="mailto:ignaciourbano24@gmail.com">ignaciourbano24@gmail.com</a>
             <a href="https://www.linkedin.com/in/ignacio-urbano-b23058348/">LinkedIn</a>
             <a href="https://github.com/NachoUrbanoBJJ">GitHub</a>
         </div>
-        <p class="pie-nota">Fin del ejemplar · Construido en HTML, CSS y JavaScript</p>
+        <p class="pie-nota" data-i18n="contacto.pie">Fin del ejemplar · Construido en HTML, CSS y JavaScript</p>
     </footer>
 
     <!-- Lightbox del certificado (se abre sobre la página, sin cambiar de URL) -->
     <div class="lightbox" id="lightbox" aria-hidden="true">
         <button class="lightbox-cerrar" type="button" aria-label="Cerrar">&times;</button>
-        <img src="" alt="Certificado de Diplomatura en Desarrollo Web — Coderhouse">
+        <img src="" data-i18n-alt="lightbox.alt" alt="Certificado de Diplomatura en Desarrollo Web — Coderhouse">
     </div>
 
     <script src="script.js"></script>
